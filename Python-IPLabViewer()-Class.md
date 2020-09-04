@@ -1,9 +1,9 @@
 # IPLabViewer()
 Welcome to the IPLabViewer wiki! Here you will find all the information on how to use IPLabViewer and on all its functionalities
 ## Overview
-The **IPLabViewer** class is an interactive image visualization tool, that allows a user to display an image (or list of images) and interact with it.You can easily change the brightness and contrast of your image, display a histogram , plot the image with different ranges and in different colormaps, perform operations on your image and access the statistics of it image (or a region of it). Plotted on top of the histogram, you will have a line that demonstrates the minimum and maximum values that are being used with respect to the original (the histogram will always show the original). The parameters, widgets, attributes and methods are described below.
+The **IPLabViewer** class is an interactive image visualization tool, that allows a user to display an image (or list of images) and interact with it.You can easily change the brightness and contrast of your image, display a histogram , plot the image with different ranges and in different colormaps, perform operations on your image and access the statistics of an image (or a region of it). Plotted on top of the histogram, you will have a line that demonstrates the minimum and maximum values that are being used with respect to the original (the histogram will always show the original). The parameters, widgets, attributes and methods are described below.
 
-**IPLabViewer** relies on the dynamic environment provided by matplotlib for **Jupyter Notebook** (not yet compatible with Jupyter Lab). It is not meant to be used outside of this environment. In general, we will be importing it (and calling it in the code sections of this wiki) as `viewer`.
+**IPLabViewer** relies on the dynamic environment provided by matplotlib for **Jupyter Notebook**. It is not meant to be used outside of this environment. In general, we will be importing it (and calling it in the code sections of this wiki) as `viewer`.
 
 ### Instructions
 The requirements for it to run are:
@@ -51,10 +51,11 @@ image_viewer_object = viewer(img)
 This will display:
  * The image with the default settings (using the stringified variable as title, without axis nor colorbar, and with a `'gray'` colormap when applicable),
  * Matplotlib's dynamic environment toolbar, which includes four buttons: 
+     * A button to reset zoom (house): Click on it and the zoom will restore automatically.
      * A button to zoom (square): click it and then click and drag on an image to select a region to zoom into,
      * A button to pan (cross): click it and then click and drag on your image to pan through it,
-     * A button to save image in png format (disk),
-     * A button (top button) to hide the rest of the buttons
+     * A button to save image in png format (floppy disk),
+     * A button (top button) to hide the toolbar.
  *  A button with the legend `Show Widgets`, located below the image. 
 
 The use case is for a very quick visualization of an image. From this initial view, widgets can be displayed either by clicking the button or by calling [`set_widgets(widgets = True)`](#set_widgets) on the object. The rest of the parameters are optional, and are explained below. 
@@ -62,8 +63,8 @@ The use case is for a very quick visualization of an image. From this initial vi
 **Parameters**
 * `image_list` (list of numpy arrays): Only mandatory argument, contains the images.
 * `axis` (boolean): Display the axis (with pixels as the units) of the image, 
-* <a name="callbacks_"></a> `callbacks` (list of one function): The callback for your activation button when you want to include extra widgets (see [new_widgets](#new_widgets_)) to perform an operation/transformation on your image. This callback should have as only parameter an image (numpy array) and return an image of the same size. It should get any parameters required for your transformation from other widgets, and then call your actual transformation (see [*User Defined Widgets8](#usr_defined_widgets)), 
-* `clip_range` (list or tuple of ints): Indicates the min and max values To which all the images will be clipped.  `
+* <a name="callbacks_"></a> `callbacks` (list of one function): The callback for your activation button when you want to include extra widgets (see [new_widgets](#new_widgets_)) to perform an operation/transformation on your image. This callback should have as only parameter an image (numpy array) and return an image of the same size. It should get any parameters required for your transformation from other widgets, and then call your actual transformation (see [*User Defined Widgets*](#usr_defined_widgets)), 
+* `clip_range` (list or tuple of ints): Indicates the min and max values To which all the images will be clipped. 
 * `cmap` (string): A string with the colormap desired for the images (currently accepted are `'gray', 'viridis', 'inferno', 'ocean', 'nipy_spectral', 'copper'`)
 * `colorbar` (boolean): Decides whether to set or not the colorbar from the beginning. The colorbar can later be set through the buttons. 
 * `hist` (boolean): Display the histogram, 
@@ -77,10 +78,11 @@ The use case is for a very quick visualization of an image. From this initial vi
  
 Thus, a more complex way of instantiation would be the following:
 ```python
-image_viewer_object = viewer([image1, image2, image3, ...], title = ['title_image1', 'title_image2', 'title_image3'], widgets = True, hist = True, subplots = [2, 2], clip_range = [0, 1], cmap = 'nipy_spectral')
+image_viewer_object = viewer([image1, image2, image3, ...], title = ['title_image1', 'title_image2', 'title_image3', ...], \
+                      widgets = True, hist = True, subplots = [2, 2], clip_range = [0, 1], cmap = 'nipy_spectral')
 ```
 
-This will display the images in a $2\times 2$ grid (if there are less than 3 images, the extra space will be left empty, if there are more than 3, only the first four image will be displayed) each with its corresponding title (if titles are missing, the title will be set to the name of the variable of each image). To the right, the histograms will be shown (in the same grid and with the same title as the images). Further to the right, you will find the widget menu (see [*Widgets*](#widgets)) , including a line that shows the color scaling used. Examples are found in this repository in the file [`source/IPLabViewer_Tutorial.ipynb`](https://github.com/Biomedical-Imaging-Group/IPLabImageViewer/blob/master/source/IPLabViewer_Tutorial.ipynb)
+This will display the images in a <img src="https://render.githubusercontent.com/render/math?math=2\times 2"> grid (if there are less than 3 images, the extra space will be left empty, if there are more than 3, only the first four image will be displayed) each with its corresponding title (if titles are missing, the title will be set to the name of the variable of each image). To the right, the histograms will be shown (in the same grid and with the same title as the images). Further to the right, you will find the widget menu (see [*Widgets*](#widgets)) , including a line that shows the color scaling used. Examples are found in this repository in the file [`source/IPLabViewer_Tutorial.ipynb`](https://github.com/Biomedical-Imaging-Group/IPLabImageViewer/blob/master/source/IPLabViewer_Tutorial.ipynb)
 
 ## <a name="widgets"></a> Widgets
 The widgets are organized in two main groups, where each group is displayed separately (excluding the simple view with only the `Show Widgets` button).
@@ -101,12 +103,12 @@ All the views include a text box with the statistics of the images, which is upd
 
 ## <a name="usr_defined_widgets"></a> User Defined Widgets
 
-One of the goals of **IPLabViewer** was for it to be as intuitive and simple as possible, but at the same time to offer as much functionality as possible to an interested user. The result is the possibility to add *User Define Widgets*. These serve the purpose of applying a specific operation or transformation to your images, a transformation that might depend one one or more parameters. **IPLabViewer** allows you to create a function in a Jupyter cell and apply it simultaneously to all images within your **IPLabViewer** object with the help of a set of sliders. The function or transformation will take as parameters:
+One of the goals of **IPLabViewer** was for it to be as intuitive and simple as possible, but at the same time to offer as much functionality as possible to an interested user. The result is the possibility to add *User Defined Widgets*. These serve the purpose of applying a specific operation or transformation to your images, a transformation that might depend on one or more parameters. **IPLabViewer** allows you to create a function in a Jupyter cell and apply it simultaneously to all images within your **IPLabViewer** object with the help of a set of sliders. The function or transformation will take as parameters:
 
 * an image (`NumPy array`), and 
 * one or more parameters.
 
-Your function will then  apply an operation on the image that depends on the parameters. Without advanced knowledge of matplotlib, you would have to manually run the same process several times, and visualize the results each time. With **IPLabViewer**, you can simply declare the widgets(s) that choose the parameters and an activation function as parameters to the viewer, and it will call your function and update the images for you. 
+Your function will then  apply an operation on the image that depends on the parameters. Without advanced knowledge of Matplotlib, you would have to manually run the same process several times, and visualize the results each time. With **IPLabViewer**, you can simply declare the widgets(s) that choose the parameters and an activation function as parameters to the viewer, and it will call your function and update the images for you. 
 
 Additional to the core function that actually performs the operation, you need to declare:
  * widgets to set the parameters of your operation (sliders, dropdown menus, text inputs, see [ipywidgets documentation](https://ipywidgets.readthedocs.io/en/stable/examples/Widget%20List.html)) 
@@ -121,6 +123,8 @@ To activate this functionality, you will pass all the widgets (both the ones to 
     * Activation Button: The button (also declared through the parameter `new_widgets`) that will call your activation function (declared through [callbacks](#new_widgets_))
     * `Back` Button: Returns to the *Initial View*.
 
+Check our [tutorial notebook](https://github.com/Biomedical-Imaging-Group/IPLabImageViewer/blob/master/source/IPLabViewer_Tutorial.ipynb) for a detailed example. 
+
 ## <a name="methods"></a> Public Methods
 The main methods of the class are listed next. These can be used either to change the state of the **IPLabViewer**, or to extract information about the images.
 
@@ -131,9 +135,9 @@ bins, hist, axs_hist = viewer.get_histogram()
 __Parameters__: None 
 
 __Returns__: 
-* bins (list of numpy array): bin edges of the histogram. The $n^{th}$ element of the list corresponds to the $n^{th}$. 
-* hist (list of numpy array): values of the histogram on each bin. The $n^{th}$ element of the list corresponds to the $n^{th}$. 
-* axs_hist (list of matplotlib Axes): list of the `matplotlib.Axes` type bar containers which show the plot. 
+* `bins` (list of numpy array): bin edges of the histogram. The <img src="https://render.githubusercontent.com/render/math?math=n^{th}"> element of the list corresponds to the <img src="https://render.githubusercontent.com/render/math?math=n^{th}"> image. 
+* `hist` (list of numpy array): values of the histogram on each bin. The <img src="https://render.githubusercontent.com/render/math?math=n^{th}"> element of the list corresponds to the <img src="https://render.githubusercontent.com/render/math?math=n^{th}">. 
+* `axs_hist` (list of matplotlib Axes): list of the `matplotlib.Axes` type bar containers which show the plot. 
 
 The bins and the hist (values of each bin) are obtained through the [`numpy.histogram()`](https://numpy.org/doc/stable/reference/generated/numpy.histogram.html) method.
 
@@ -144,21 +148,32 @@ mean, std, min_value, max_value, num_channels, size, xlim, ylim, description = v
 __Parameters__: None
 
 __Returns__: 
-* mean (list of floats): Mean of each of the plotted images. The $n^{th}$ element of the list corresponds to the $n^{th}$. The same applies to the rest of the parameters
-* std (list of floats): Standard Deviation of each image (in order).
-* min_value (list of floats): minimum value of each image.
-* max_value (list of floats): maximum value of each image.
-* size (list of tuples): size of each image in pixels.
-* xlim (list of lists): limits of the axes at the time of calling the function.
-* ylim (list of lists): limits of the axes at the time of calling the function.
-* description (string): string that recaps the information. 
+* `mean` (list of floats): Mean of each of the plotted images. The <img src="https://render.githubusercontent.com/render/math?math=n^{th}"> element of the list corresponds to the <img src="https://render.githubusercontent.com/render/math?math=n^{th}">. The same applies to the rest of the parameters
+* `std` (list of floats): Standard Deviation of each image (in order).
+* `min_value` (list of floats): minimum value of each image.
+* `max_value` (list of floats): maximum value of each image.
+* `size` (list of tuples): size of each image in pixels.
+* `xlim` (list of lists): limits of the axes at the time of calling the function.
+* `ylim` (list of lists): limits of the axes at the time of calling the function.
+* `description` (string): string that recaps the information. 
+
+### save()
+```python
+output = viewer.save()
+```
+
+__Parameters__: None
+
+__Returns__:
+`output` (NumPy array or list of): Screenshot of the image being displayed (if there are several images, returns list of NumPy arrays). Keeps the zoom region, and any transformation applied to the image.  
+
 
 ### set_axis()
 ```python
 viewer.set_axis(axis= False)
 ```
 __Arguments__: 
-* axis (boolean, required): Set or hide the axis of the images.
+* `axis` (boolean, required): Set or hide the axis of the images.
 
 __Returns__: Nothing
 
@@ -167,7 +182,7 @@ __Returns__: Nothing
 image_viewer.set_colormap(colormap = 'gray')
 ```
 __Arguments__: 
-* colormap (string, required): one of the valid colormaps.
+* `colormap` (string, required): one of the valid colormaps.
 
 __Returns__: Nothing
 
@@ -185,7 +200,7 @@ __Returns__: Nothing
 image_viewer.show_histogram(hist= False)
 ```
 __Arguments__: 
-* hist(boolean, required): show or hide the histograms of the images
+* `hist` (boolean, required): show or hide the histograms of the images
 
 __Returns__: Nothing
 
