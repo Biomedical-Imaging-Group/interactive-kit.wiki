@@ -1,4 +1,4 @@
-# IPLabViewer()
+# ImageViewer()
 Welcome to the IPLabViewer wiki! Here you will find all the information on how to use IPLabViewer and on all its functionalities
 ## Overview
 The **IPLabViewer** class is an interactive image visualization tool, that allows a user to display an image (or list of images) and interact with it.You can easily change the brightness and contrast of your image, display a histogram , plot the image with different ranges and in different colormaps, perform operations on your image and access the statistics of an image (or a region of it). Plotted on top of the histogram, you will have a line that demonstrates the minimum and maximum values that are being used with respect to the original (the histogram will always show the original). The parameters, widgets, attributes and methods are described below.
